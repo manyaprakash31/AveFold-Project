@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Professional profile for Manya Prakash, Software Engineer specialising in AI and backend development.">
+  <title>Manya Prakash — Software Engineer</title>
+  <script>
+    /* Apply a saved/system preference before first paint to avoid a theme flash. */
+    (function () {
+      var storageKey = 'manya-profile-theme';
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem(storageKey); } catch (error) { /* Storage is optional. */ }
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.remove('no-js');
+    }());
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f6f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8f8fb;
+      --surface-raised: #ffffff;
+      --ink: #171722;
+      --ink-soft: #555563;
+      --ink-faint: #666674;
+      --line: #dddde6;
+      --line-strong: #c9c9d5;
+      --accent: #5046ae;
+      --accent-strong: #40358f;
+      --accent-foreground: #fff;
+      --accent-soft: #eeecfb;
+      --accent-line: #cfcaef;
+      --success: #26734d;
+      --success-soft: #e7f5ed;
+      --shadow: 0 22px 65px rgba(29, 29, 45, .11), 0 3px 10px rgba(29, 29, 45, .045);
+      --shadow-button: 0 7px 15px rgba(71, 60, 158, .18);
+      --focus: #2360bd;
+      --radius-card: 24px;
+      --radius-small: 10px;
+      --page-padding: clamp(1rem, 4vw, 3rem);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #121218;
+      --surface: #1b1b24;
+      --surface-subtle: #22222d;
+      --surface-raised: #252531;
+      --ink: #f1f0f8;
+      --ink-soft: #c5c3d0;
+      --ink-faint: #a3a1ae;
+      --line: #363542;
+      --line-strong: #4a4859;
+      --accent: #afa7ff;
+      --accent-strong: #c3bdff;
+      --accent-foreground: #171329;
+      --accent-soft: #2b2943;
+      --accent-line: #504b80;
+      --success: #83d3a5;
+      --success-soft: #183727;
+      --shadow: 0 25px 70px rgba(0, 0, 0, .34), 0 3px 12px rgba(0, 0, 0, .17);
+      --shadow-button: 0 7px 17px rgba(0, 0, 0, .25);
+      --focus: #a9c7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--canvas); }
+
+    body {
+      min-block-size: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 10%, var(--accent-soft) 0, transparent 24rem),
+        radial-gradient(circle at 92% 88%, var(--accent-soft) 0, transparent 26rem),
+        var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    svg { display: block; }
+
+    .skip-link {
+      position: fixed;
+      z-index: 10;
+      inset-block-start: .5rem;
+      inset-inline-start: .5rem;
+      padding: .7rem .9rem;
+      border-radius: .5rem;
+      background: var(--ink);
+      color: var(--surface);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .page-frame {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-block-size: 100svh;
+      padding: var(--page-padding);
+      overflow: clip;
+      isolation: isolate;
+    }
+
+    .page-frame::before,
+    .page-frame::after {
+      position: absolute;
+      z-index: -1;
+      inline-size: min(36vw, 30rem);
+      aspect-ratio: 1;
+      border: 1px solid var(--accent-line);
+      border-radius: 50%;
+      content: "";
+      opacity: .45;
+      pointer-events: none;
+    }
+    .page-frame::before { inset-block-start: -16rem; inset-inline-end: -10rem; }
+    .page-frame::after { inset-block-end: -20rem; inset-inline-start: -8rem; }
+
+    .profile-shell { inline-size: min(100%, 48rem); }
+
+    .utility-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-block-end: .875rem;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--ink-soft);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .wordmark-mark {
+      display: grid;
+      place-items: center;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      border: 1px solid var(--accent-line);
+      border-radius: .45rem;
+      color: var(--accent);
+    }
+
+    .icon-button {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink-soft);
+      box-shadow: 0 2px 5px rgba(25, 25, 34, .04);
+      transition: transform .18s ease, background-color .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .icon-button:hover { border-color: var(--accent-line); color: var(--accent); transform: translateY(-1px); }
+    .icon-button:active { transform: translateY(0); }
+    .theme-icon { inline-size: 1.18rem; block-size: 1.18rem; }
+    .theme-icon--sun { display: none; }
+    [data-theme="dark"] .theme-icon--moon { display: none; }
+    [data-theme="dark"] .theme-icon--sun { display: block; }
+
+    .profile-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .card-header {
+      position: relative;
+      min-block-size: 7.5rem;
+      padding: 1.25rem;
+      overflow: hidden;
+      border-block-end: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+    .card-header::before {
+      position: absolute;
+      inset-block-start: -7.5rem;
+      inset-inline-end: 1.25rem;
+      inline-size: 15rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--accent-line);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1.9rem var(--accent-soft), 0 0 0 2rem var(--accent-line);
+      content: "";
+      opacity: .65;
+    }
+    .eyebrow {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0;
+      color: var(--ink-faint);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: var(--accent); content: ""; }
+
+    .profile-content { padding: 0 1.25rem 1.25rem; }
+
+    .identity {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+      margin-block-start: -2.5rem;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      inline-size: 5.25rem;
+      block-size: 5.25rem;
+      border: .3rem solid var(--surface);
+      border-radius: 1.35rem;
+      background: var(--accent);
+      color: var(--accent-foreground);
+      box-shadow: 0 7px 20px rgba(65, 54, 145, .22);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -.08em;
+    }
+    .identity-copy { padding-block-start: 2.75rem; min-inline-size: 0; }
+    h1 { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 5vw, 2.05rem); line-height: 1.05; letter-spacing: -.045em; }
+    .role { margin: .42rem 0 0; color: var(--ink-soft); font-size: .95rem; font-weight: 550; }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: .42rem;
+      margin-block: 1.1rem 1.35rem;
+      padding: .36rem .66rem;
+      border: 1px solid color-mix(in srgb, var(--success) 24%, transparent);
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+    .availability::before { inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 .2rem color-mix(in srgb, currentColor 13%, transparent); content: ""; }
+
+    .body-grid { display: grid; gap: 1.25rem; }
+    .section-label { margin: 0 0 .55rem; color: var(--ink-faint); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .bio { max-inline-size: 61ch; margin: 0; color: var(--ink-soft); font-size: .98rem; line-height: 1.65; }
+
+    .facts {
+      display: grid;
+      gap: .6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .facts--education { margin-block-start: 1.25rem; }
+    .fact {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      color: var(--ink-soft);
+      font-size: .89rem;
+    }
+    .fact-icon { flex: 0 0 auto; inline-size: 1.2rem; block-size: 1.2rem; margin-block-start: .06rem; color: var(--accent); }
+    .fact strong { display: block; color: var(--ink); font-size: .79rem; }
+    .fact span { display: block; }
+
+    .skills { padding-block-start: 1.15rem; border-block-start: 1px solid var(--line); }
+    .skills-list { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-block-size: 2.5rem;
+      padding-inline: .72rem .84rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-small);
+      background: var(--surface-raised);
+      color: var(--ink);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .skill-icon { inline-size: 1.08rem; block-size: 1.08rem; color: var(--accent); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: .65rem;
+      margin-block-start: 1.4rem;
+      padding-block-start: 1.15rem;
+      border-block-start: 1px solid var(--line);
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-block-size: 2.85rem;
+      padding: .65rem 1rem;
+      border: 1px solid transparent;
+      border-radius: .75rem;
+      font-size: .9rem;
+      font-weight: 750;
+      line-height: 1.2;
+      text-align: center;
+      transition: transform .18s ease, background-color .25s ease, border-color .25s ease, color .25s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button:active { transform: translateY(0); }
+    .button svg { inline-size: 1.05rem; block-size: 1.05rem; }
+    .button-primary { background: var(--accent); color: var(--accent-foreground); box-shadow: var(--shadow-button); }
+    .button-primary:hover { background: var(--accent-strong); }
+    .button-secondary { border-color: var(--line-strong); background: var(--surface); color: var(--ink); }
+    .button-secondary:hover { border-color: var(--accent-line); color: var(--accent); }
+
+    .site-footer { margin: 1rem 0 0; color: var(--ink-faint); font-size: .73rem; text-align: center; }
+    .site-footer span { color: var(--accent); }
+
+    .live-region { margin: .75rem 0 0; color: var(--ink-soft); font-size: .85rem; text-align: center; }
+    .live-region:empty { display: none; }
+
+    .no-js .theme-toggle, .no-js .actions { display: none; }
+
+    @media (min-width: 31rem) {
+      .profile-content { padding-inline: clamp(1.5rem, 5vw, 2.25rem); padding-block-end: clamp(1.5rem, 5vw, 2.25rem); }
+      .card-header { padding-inline: clamp(1.5rem, 5vw, 2.25rem); }
+      .actions { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 45rem) {
+      .card-header { min-block-size: 8.5rem; }
+      .identity { gap: 1.25rem; margin-block-start: -2.75rem; }
+      .avatar { inline-size: 5.75rem; block-size: 5.75rem; }
+      .body-grid { grid-template-columns: minmax(0, 1.35fr) minmax(12rem, .85fr); gap: 2rem; align-items: start; }
+      .skills { padding-block-start: 0; padding-inline-start: 2rem; border-block-start: 0; border-inline-start: 1px solid var(--line); }
+      .skills-list { display: grid; }
+      .skill { inline-size: 100%; }
+    }
+
+    @media (max-width: 22rem) {
+      .utility-bar { margin-block-end: .6rem; }
+      .wordmark { font-size: .7rem; }
+      .card-header { min-block-size: 6.5rem; }
+      .identity { gap: .75rem; }
+      .avatar { inline-size: 4.65rem; block-size: 4.65rem; border-radius: 1.15rem; }
+      .role { font-size: .88rem; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .profile-card { animation: settle-in .48s cubic-bezier(.2, .85, .32, 1) both; }
+      @keyframes settle-in { from { opacity: 0; transform: translateY(.65rem); } to { opacity: 1; transform: translateY(0); } }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#profile">Skip to profile</a>
+  <main class="page-frame">
+    <div class="profile-shell">
+      <div class="utility-bar">
+        <span class="wordmark" aria-label="Manya Prakash professional profile">
+          <span class="wordmark-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 17.5 10.1 5l2.2 8 2.1-4 5.4 8.5"/><path d="M4 19.5h16"/></svg>
+          </span>
+          Profile / 2026
+        </span>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20.4 15.1A8.4 8.4 0 0 1 8.9 3.6 8.4 8.4 0 1 0 20.4 15.1Z"/></svg>
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/></svg>
+        </button>
+      </div>
+
+      <article class="profile-card" id="profile" tabindex="-1" aria-labelledby="profile-name">
+        <header class="card-header"><p class="eyebrow">Software engineering</p></header>
+        <div class="profile-content">
+          <div class="identity">
+            <div class="avatar" id="avatar-monogram" role="img" aria-label="Manya Prakash monogram">MP</div>
+            <div class="identity-copy">
+              <h1 id="profile-name">Manya Prakash</h1>
+              <p class="role" id="role-text">Software Engineer <span aria-hidden="true">|</span> AI &amp; Backend Development</p>
+            </div>
+          </div>
+
+          <p class="availability" id="status-text">Open to Opportunities</p>
+
+          <div class="body-grid">
+            <section aria-labelledby="about-heading">
+              <h2 class="section-label" id="about-heading">About</h2>
+              <p class="bio" id="bio-text">I enjoy building intelligent applications, solving complex engineering problems, and turning ideas into reliable, user-friendly software.</p>
+              <ul class="facts facts--education" aria-label="Education details">
+                <li class="fact">
+                  <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.2v5.1c2.8 2.3 7.2 2.3 10 0v-5.1M21 10v6"/></svg>
+                  <div><strong>Education</strong><span id="education-text">B.Tech in Artificial Intelligence &amp; Data Science, 2026</span></div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="skills" aria-labelledby="skills-heading">
+              <h2 class="section-label" id="skills-heading">Core toolkit</h2>
+              <ul class="skills-list">
+                <li class="skill">
+                  <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9.2 4.5h5.6l3.2 3.2v5.7l-3.2 3.1H9.2L6 13.4V8l3.2-3.5Z"/><path d="M9 9h4.8a2.2 2.2 0 1 1 0 4.4H10a2 2 0 1 0 0 4h5"/></svg>
+                  <span id="skill-python">Python</span>
+                </li>
+                <li class="skill">
+                  <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8.3 4-4 8 4 8M15.7 4l4 8-4 8M10 18l4-12"/></svg>
+                  <span id="skill-javascript">JavaScript</span>
+                </li>
+                <li class="skill">
+                  <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6M5 11.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg>
+                  <span id="skill-sql">SQL</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="actions" aria-label="Profile actions">
+            <button class="button button-primary" id="save-contact" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+              Save contact
+            </button>
+            <button class="button button-secondary" id="share-profile" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="18" cy="5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="m8 11 7.9-4.8M8 13l7.9 4.8"/></svg>
+              Share profile
+            </button>
+          </div>
+          <p class="live-region" id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript><p>Enable JavaScript to use theme, contact, and sharing controls.</p></noscript>
+        </div>
+      </article>
+      <p class="site-footer">Designed with intention <span aria-hidden="true">·</span> Available for meaningful work</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // This is the single place to update profile content and optional contact fields.
+      var profile = Object.freeze({
+        firstName: 'Manya',
+        lastName: 'Prakash',
+        fullName: 'Manya Prakash',
+        role: 'Software Engineer | AI & Backend Development',
+        status: 'Open to Opportunities',
+        education: 'B.Tech in Artificial Intelligence & Data Science, 2026',
+        bio: 'I enjoy building intelligent applications, solving complex engineering problems, and turning ideas into reliable, user-friendly software.',
+        skills: Object.freeze(['Python', 'JavaScript', 'SQL']),
+        email: '', // Add a real address to include it in the downloaded contact card.
+        phone: '', // Add a real phone number to include it in the downloaded contact card.
+        website: '' // Add a real https:// URL to include it in the downloaded contact card.
+      });
+      var themeStorageKey = 'manya-profile-theme';
+      var root = document.documentElement;
+      var feedback = document.getElementById('feedback');
+      var themeToggle = document.getElementById('theme-toggle');
+      var saveContactButton = document.getElementById('save-contact');
+      var shareButton = document.getElementById('share-profile');
+      var manuallySelectedTheme = Boolean(getStoredTheme());
+      var feedbackTimer;
+
+      function announce(message) {
+        // Clearing first makes repeated, identical feedback reliably announce.
+        window.clearTimeout(feedbackTimer);
+        feedback.textContent = '';
+        feedbackTimer = window.setTimeout(function () { feedback.textContent = message; }, 20);
+      }
+
+      function populateProfileContent() {
+        document.getElementById('profile-name').textContent = profile.fullName;
+        document.getElementById('role-text').textContent = profile.role;
+        document.getElementById('status-text').textContent = profile.status;
+        document.getElementById('bio-text').textContent = profile.bio;
+        document.getElementById('education-text').textContent = profile.education;
+        var monogram = (profile.firstName.charAt(0) + profile.lastName.charAt(0)).toUpperCase();
+        document.getElementById('avatar-monogram').textContent = monogram;
+        document.getElementById('avatar-monogram').setAttribute('aria-label', profile.fullName + ' monogram');
+        document.getElementById('skill-python').textContent = profile.skills[0];
+        document.getElementById('skill-javascript').textContent = profile.skills[1];
+        document.getElementById('skill-sql').textContent = profile.skills[2];
+      }
+
+      function getStoredTheme() {
+        try {
+          var storedTheme = localStorage.getItem(themeStorageKey);
+          return storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function persistTheme(theme) {
+        try { localStorage.setItem(themeStorageKey, theme); } catch (error) { /* A selected theme still works for this session. */ }
+      }
+
+      function updateThemeControl(theme) {
+        var isDark = theme === 'dark';
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+      }
+
+      function setTheme(theme, shouldPersist) {
+        root.dataset.theme = theme;
+        updateThemeControl(theme);
+        if (shouldPersist) { persistTheme(theme); }
+      }
+
+      function toggleTheme() {
+        var nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        manuallySelectedTheme = true;
+        setTheme(nextTheme, true);
+        announce(nextTheme === 'dark' ? 'Dark theme enabled.' : 'Light theme enabled.');
+      }
+
+      function escapeVCardValue(value) {
+        return String(value)
+          .replace(/\\/g, '\\\\')
+          .replace(/\r\n|\r|\n/g, '\\n')
+          .replace(/;/g, '\\;')
+          .replace(/,/g, '\\,');
+      }
+
+      // vCard 3.0 lines are folded at 75 UTF-8 octets without splitting characters.
+      function foldVCardLine(line) {
+        var segments = [''];
+        var length = 0;
+        for (var character of line) {
+          var code = character.codePointAt(0);
+          var bytes = code <= 0x7f ? 1 : code <= 0x7ff ? 2 : code <= 0xffff ? 3 : 4;
+          if (length + bytes > 75) { segments.push(' '); length = 1; }
+          segments[segments.length - 1] += character;
+          length += bytes;
+        }
+        return segments.join('\r\n');
+      }
+
+      function buildVCard() {
+        var lines = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:' + escapeVCardValue(profile.lastName) + ';' + escapeVCardValue(profile.firstName) + ';;;',
+          'FN:' + escapeVCardValue(profile.fullName),
+          'TITLE:' + escapeVCardValue(profile.role),
+          'NOTE:' + escapeVCardValue(profile.status)
+        ];
+        if (profile.email) { lines.push('EMAIL;TYPE=INTERNET:' + escapeVCardValue(profile.email)); }
+        if (profile.phone) { lines.push('TEL;TYPE=CELL:' + escapeVCardValue(profile.phone)); }
+        if (profile.website) { lines.push('URL:' + escapeVCardValue(profile.website)); }
+        lines.push('END:VCARD');
+        return lines.map(foldVCardLine).join('\r\n') + '\r\n';
+      }
+
+      function downloadContactCard() {
+        var objectUrl;
+        var downloadLink;
+        try {
+          var contactBlob = new Blob([buildVCard()], { type: 'text/vcard;charset=utf-8' });
+          objectUrl = URL.createObjectURL(contactBlob);
+          downloadLink = document.createElement('a');
+          downloadLink.href = objectUrl;
+          downloadLink.download = 'Manya-Prakash.vcf';
+          downloadLink.hidden = true;
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          announce('Contact card download started.');
+        } catch (error) {
+          announce('Unable to start the contact card download. Please try again.');
+        } finally {
+          if (downloadLink) { downloadLink.remove(); }
+          if (objectUrl) { window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1000); }
+        }
+      }
+
+      function hasHostedUrl() {
+        return window.location.protocol === 'https:' || window.location.protocol === 'http:';
+      }
+
+      async function shareProfile() {
+        if (!hasHostedUrl()) {
+          announce('Sharing needs a hosted web address. Publish this profile first, then try again.');
+          return;
+        }
+        var shareData = { title: profile.fullName + ' — ' + profile.role, text: 'View ' + profile.fullName + '\'s professional profile.', url: window.location.href };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            announce('Sharing finished.');
+            return;
+          } catch (error) {
+            if (error && error.name === 'AbortError') { return; }
+            // A rejected share can still fall back to the clipboard below.
+          }
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            announce('Profile link copied to your clipboard.');
+          } catch (error) {
+            announce('Unable to copy the link. You can copy the page address from your browser.');
+          }
+          return;
+        }
+        announce('Copy the page address from your browser to share this profile.');
+      }
+
+      populateProfileContent();
+      updateThemeControl(root.dataset.theme);
+      themeToggle.addEventListener('click', toggleTheme);
+      saveContactButton.addEventListener('click', downloadContactCard);
+      shareButton.addEventListener('click', shareProfile);
+
+      var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      if (mediaQuery) {
+        mediaQuery.addEventListener('change', function (event) {
+          if (!manuallySelectedTheme) { setTheme(event.matches ? 'dark' : 'light', false); }
+        });
+      }
+    }());
+  </script>
+</body>
+</html>
